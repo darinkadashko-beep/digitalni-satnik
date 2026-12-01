@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digitální šatník — přehled vašeho oblečení a denní návrhy outfitů podle aktuálního počasí.">
+  <meta name="author" content="Darja Daško">
+  <title>Digitální šatník — Osobní průvodce oblečením</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Přejít na hlavní obsah</a>
+
+  <!-- Horní lišta (desktop + tablet navigace; na mobilu tenká značková lišta) -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="brand-home-btn" aria-label="Digitální šatník — přejít na dnešní outfit">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 6.5a2.5 2.5 0 1 1 2.2 3.7c-.8.4-2.2 1-2.2 2.3"/>
+            <path d="M14 12.5 3.5 19.2A1.8 1.8 0 0 0 4.5 22.5h19a1.8 1.8 0 0 0 1-3.3L14 12.5Z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Digitální šatník</span>
+          <span class="brand-subtitle">Osobní studio outfitů</span>
+        </span>
+      </button>
+
+      <!-- Desktop & Tablet navigace -->
+      <nav class="primary-nav" aria-label="Hlavní navigace">
+        <button type="button" class="nav-tab is-active" data-view="outfit" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span class="nav-label">Dnešní outfit</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-view="wardrobe">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5a2 2 0 1 1 1.7 3.05c-.6.35-1.7.85-1.7 1.95"/>
+            <path d="M12 10 3 16.2A1.5 1.5 0 0 0 3.85 19h16.3a1.5 1.5 0 0 0 .85-2.8L12 10Z"/>
+          </svg>
+          <span class="nav-label">Můj šatník</span>
+          <span class="nav-badge" id="nav-wardrobe-count" aria-label="Počet kusů v šatníku">0</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-view="upload">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span class="nav-label">Nahrát oblečení</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-view="lookbook">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/>
+          </svg>
+          <span class="nav-label">Uložené outfity</span>
+          <span class="nav-badge" id="nav-lookbook-count" aria-label="Počet uložených outfitů">0</span>
+        </button>
+      </nav>
+
+      <!-- Stavový indikátor (desktop) + kompaktní mobilní odznak -->
+      <div class="header-status ai-status-pill" id="header-health-pill" title="Stav šatníku a rozpoznávání fotek">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text" id="header-health-text">Načítám…</span>
+      </div>
+
+      <div class="mobile-header-pill" id="mobile-health-pill" aria-label="Počet kusů v šatníku">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="mobile-wardrobe-text">0 kusů</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container app-main">
+    <!-- ================================================================
+         ZÁLOŽKA 1: DNEŠNÍ OUTFIT
+         ================================================================ -->
+    <section id="view-outfit" class="view-section is-active" aria-labelledby="heading-outfit">
+      <div class="page-intro page-intro-compact">
+        <div class="page-intro-head">
+          <p class="eyebrow">Denní výběr podle počasí</p>
+          <h1 id="heading-outfit" class="page-title">Co dnes na sebe?</h1>
+        </div>
+        <p class="page-lead">Kombinace složené z vašeho šatníku podle teploty, deště i příležitosti.</p>
+      </div>
+
+      <!-- Karta počasí (kompaktní na desktopu, sbalitelná na mobilu) -->
+      <section class="card weather-card is-mobile-collapsed" id="weather-card" aria-label="Počasí a rada k vrstvení">
+        <!-- Mobilní kompaktní souhrnná lišta (viditelná na <= 640px) -->
+        <div class="weather-mobile-bar">
+          <div class="weather-mobile-summary">
+            <span id="weather-mobile-icon" class="weather-mobile-icon" aria-hidden="true"></span>
+            <div class="weather-mobile-copy">
+              <div class="weather-mobile-line1">
+                <strong id="weather-mobile-title">Praha · Dnes</strong>
+                <span id="weather-mobile-temp" class="weather-mobile-temp">-- °C</span>
+                <span id="weather-mobile-source-dot" class="mobile-source-dot is-live" title="Živé počasí"></span>
+              </div>
+              <p id="weather-mobile-sub" class="weather-mobile-sub">Načítám aktuální předpověď…</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm weather-expand-btn"
+            id="btn-toggle-weather-mobile"
+            aria-expanded="false"
+            aria-controls="weather-collapsible-panel"
+          >
+            <span id="weather-expand-label">Upravit</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Obsah počasí (na desktopu vždy viditelný, na mobilu rozbalovací) -->
+        <div id="weather-collapsible-panel" class="weather-collapsible-panel">
+          <!-- Řádek 1: Vyhledávání města + rychlá města + přepínač Dnes / Zítra -->
+          <div class="weather-controls-row">
+            <form id="weather-search-form" class="city-search-wrap" autocomplete="off">
+              <label for="weather-city-input" class="sr-only">Vyhledat město</label>
+              <div class="city-input-group">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="weather-city-input"
+                  class="text-input city-input"
+                  placeholder="Zadejte město (např. Praha, Plzeň…)"
+                  value="Praha"
+                  aria-autocomplete="list"
+                  aria-controls="weather-city-suggestions"
+                  aria-expanded="false"
+                >
+                <button type="submit" class="btn btn-secondary btn-sm" id="weather-search-btn">Hledat</button>
+              </div>
+              <ul id="weather-city-suggestions" class="autocomplete-list hidden" role="listbox" aria-label="Návrhy měst"></ul>
+            </form>
+
+            <div class="weather-quick-cluster">
+              <div class="quick-cities" role="group" aria-label="Rychlá volba města">
+                <button type="button" class="pill-btn pill-compact quick-city-btn is-active" data-city="Praha">Praha</button>
+                <button type="button" class="pill-btn pill-compact quick-city-btn" data-city="Brno">Brno</button>
+                <button type="button" class="pill-btn pill-compact quick-city-btn" data-city="Ostrava">Ostrava</button>
+                <button type="button" class="pill-btn pill-compact quick-city-btn" data-city="Karlovy Vary">Karlovy Vary</button>
+              </div>
+
+              <div class="day-switch" id="weather-day-switch" role="group" aria-label="Den předpovědi">
+                <button type="button" class="day-switch-btn is-active" data-day-offset="0" aria-pressed="true">Dnes</button>
+                <button type="button" class="day-switch-btn" data-day-offset="1" aria-pressed="false">Zítra</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jediný přehledný, zavíratelný banner chyby města -->
+          <div id="weather-error" class="inline-alert inline-alert-error alert-dismissible hidden" role="alert">
+            <span id="weather-error-text"></span>
+            <button type="button" class="alert-close-btn" id="btn-close-weather-error" aria-label="Zavřít chybovou hlášku">×</button>
+          </div>
+
+          <!-- Řádek 2: Kompaktní dvousloupcový přehled počasí -->
+          <div id="weather-body" class="weather-body">
+            <div class="weather-main-col">
+              <div class="weather-hero">
+                <div id="weather-icon-slot" class="weather-hero-icon" aria-hidden="true"></div>
+                <div class="weather-hero-temp">
+                  <div class="weather-temp-line">
+                    <span id="weather-temp" class="temp-big">-- °C</span>
+                    <span id="weather-source-badge" class="source-badge source-badge-live" title="Zdroj: Open-Meteo API">Živé počasí</span>
+                  </div>
+                  <p id="weather-location" class="weather-location">Praha · Dnes</p>
+                  <p id="weather-condition" class="weather-condition">Načítám aktuální předpověď…</p>
+                </div>
+              </div>
+
+              <div class="weather-metrics">
+                <div class="weather-metric">
+                  <span class="metric-label">Pocitově</span>
+                  <strong id="weather-apparent" class="metric-val">-- °C</strong>
+                </div>
+                <div class="weather-metric">
+                  <span class="metric-label">Min / Max</span>
+                  <strong id="weather-minmax" class="metric-val">-- / -- °C</strong>
+                </div>
+                <div class="weather-metric">
+                  <span class="metric-label">Srážky</span>
+                  <strong id="weather-precip" class="metric-val">-- %</strong>
+                </div>
+                <div class="weather-metric">
+                  <span class="metric-label">Vítr</span>
+                  <strong id="weather-wind" class="metric-val">-- km/h</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="weather-side-col">
+              <div class="hourly-wrap">
+                <div id="weather-hourly" class="hourly-strip" aria-label="Hodinový vývoj počasí">
+                  <!-- 6 hodinových bodů -->
+                </div>
+              </div>
+
+              <div class="layering-advice-box" id="weather-advice-box">
+                <span class="advice-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                    <polyline points="2 12 12 17 22 12"/>
+                    <polyline points="2 17 12 22 22 17"/>
+                  </svg>
+                </span>
+                <p class="advice-text">
+                  <strong class="advice-prefix">Rada k vrstvení:</strong>
+                  <span id="weather-layering-advice">Načítám doporučení k vrstvení…</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scénáře počasí (vždy rychle po ruce — 1 horizontální řádek i na mobilu) -->
+        <div class="weather-presets-row">
+          <span class="control-label">Scénář:</span>
+          <div class="scroll-fade-wrap">
+            <div id="weather-presets-list" class="presets-scroll" role="group" aria-label="Scénáře počasí">
+              <!-- Dynamicky naplněno z GET /api/weather/presets -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ovládací panel outfitu -->
+      <section class="outfit-toolbar card" aria-label="Nastavení outfitu">
+        <div class="toolbar-main">
+          <div class="occasion-group">
+            <span class="control-label">Příležitost:</span>
+            <div class="scroll-fade-wrap">
+              <div id="occasion-pills" class="pill-group occasion-scroll" role="group" aria-label="Výběr příležitosti">
+                <button type="button" class="pill-btn is-active" data-occasion="everyday">Běžný den</button>
+                <button type="button" class="pill-btn" data-occasion="work">Do práce / školy</button>
+                <button type="button" class="pill-btn" data-occasion="streetwear" title="Do města (volný styl)">Do města</button>
+                <button type="button" class="pill-btn" data-occasion="sport">Volný čas / pohodlí</button>
+                <button type="button" class="pill-btn" data-occasion="evening">Večer / rande</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-primary btn-shuffle" id="btn-shuffle-outfit">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8"/>
+                <line x1="4" y1="20" x2="21" y2="3"/>
+                <polyline points="21 16 21 21 16 21"/>
+                <line x1="15" y1="15" x2="21" y2="21"/>
+                <line x1="4" y1="4" x2="9" y2="9"/>
+              </svg>
+              <span>Jiná kombinace</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Lišta uzamčených kusů -->
+        <div id="locked-items-bar" class="locked-bar hidden" aria-live="polite">
+          <span class="locked-bar-label">Chci dnes nosit:</span>
+          <div id="locked-items-chips" class="locked-chips"></div>
+          <button type="button" class="btn-link" id="btn-clear-locks">Odemknout vše</button>
+        </div>
+
+        <!-- Lišta vynechaných kusů (s konkrétními názvy kusů jako čipy) -->
+        <div id="excluded-items-bar" class="locked-bar excluded-bar hidden" aria-live="polite">
+          <span class="locked-bar-label">Vynecháno:</span>
+          <div id="excluded-items-chips" class="locked-chips"></div>
+          <button type="button" class="btn-link" id="btn-clear-excludes">Obnovit vše</button>
+        </div>
+      </section>
+
+      <!-- Jednotný blok upozornění šatníku (deduplikovaný, s akčním proklikem) -->
+      <div id="outfit-warnings" class="warnings-stack hidden" aria-live="polite"></div>
+
+      <!-- Hlavní studio navrženého outfitu -->
+      <section id="outfit-studio" class="outfit-studio" aria-live="polite">
+        <div id="outfit-loading" class="card loading-panel hidden">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="loading-title">Skládám nejvhodnější kombinace z vašeho šatníku…</p>
+          <p class="loading-sub">Porovnávám hřejivost, barvy i styl k aktuálnímu počasí.</p>
+        </div>
+
+        <div id="outfit-empty" class="card empty-state hidden">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 11a4 4 0 1 1 3.5 5.9c-1.2.7-3.5 1.6-3.5 3.6"/>
+              <path d="M24 20.5 7 32a2.8 2.8 0 0 0 1.6 5.1h30.8A2.8 2.8 0 0 0 41 32L24 20.5Z"/>
+            </svg>
+          </div>
+          <h2 id="outfit-empty-title" class="empty-title">Zatím nemáme z čeho outfit poskládat</h2>
+          <p id="outfit-empty-text" class="empty-text">Nahrajte své první kousky oblečení nebo vyzkoušejte předpřipravený vzorový šatník s 20 fotkami.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" id="btn-empty-go-upload">Nahrát oblečení</button>
+            <button type="button" class="btn btn-secondary" id="btn-empty-import-demo">Načíst vzorový šatník (20 fotek)</button>
+          </div>
+        </div>
+
+        <div id="outfit-content" class="outfit-layout hidden">
+          <!-- Levá část: vizuální koláž kusů + barevná paleta outfitu -->
+          <div class="card studio-collage-card">
+            <div class="studio-card-header">
+              <div>
+                <p class="eyebrow" id="outfit-variant-eyebrow">Doporučená kombinace</p>
+                <h2 id="outfit-title" class="studio-title">Dnešní outfit</h2>
+              </div>
+              <span id="outfit-occasion-badge" class="tag-pill">Běžný den</span>
+            </div>
+
+            <div id="outfit-items-grid" class="outfit-items-grid">
+              <!-- Karty vybraných kusů -->
+            </div>
+
+            <!-- Redakční lišta barevné palety a tepelného komfortu -->
+            <div id="outfit-palette-bar" class="outfit-palette-bar hidden">
+              <div class="palette-group">
+                <span class="palette-heading">Barevná paleta outfitu</span>
+                <div id="outfit-palette-swatches" class="palette-swatches"></div>
+              </div>
+              <div id="outfit-thermal-summary" class="palette-thermal"></div>
+            </div>
+
+            <p class="studio-hint">Kliknutím na fotku zobrazíte detail kusu. <strong>Špendlíkem</strong> kus uzamknete, tlačítkem <strong>Vyměnit</strong> zkusíte jiný kus.</p>
+          </div>
+
+          <!-- Pravá část: skóre, vysvětlení, tipy, uložení s vlastním názvem a poznámkou -->
+          <aside class="card studio-details-card" aria-label="Hodnocení a vysvětlení outfitu">
+            <div class="score-hero">
+              <div class="score-ring-wrap">
+                <div id="outfit-total-score-badge" class="score-circle">
+                  <span id="outfit-total-score" class="score-number">--</span>
+                  <span class="score-unit">%</span>
+                </div>
+              </div>
+              <div>
+                <p class="eyebrow">Celková shoda</p>
+                <p id="outfit-score-label" class="score-verdict">Dobrá kombinace</p>
+              </div>
+            </div>
+
+            <div class="score-breakdown">
+              <div class="score-bar-row">
+                <div class="score-bar-head">
+                  <span>Vhodnost k počasí</span>
+                  <strong id="score-weather-val">-- %</strong>
+                </div>
+                <div class="progress-track">
+                  <div id="score-weather-bar" class="progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="score-bar-row">
+                <div class="score-bar-head">
+                  <span>Barevná harmonie</span>
+                  <strong id="score-color-val">-- %</strong>
+                </div>
+                <div class="progress-track">
+                  <div id="score-color-bar" class="progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="score-bar-row">
+                <div class="score-bar-head">
+                  <span>Styl k příležitosti</span>
+                  <strong id="score-style-val">-- %</strong>
+                </div>
+                <div class="progress-track">
+                  <div id="score-style-bar" class="progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="reasoning-box">
+              <h3 class="sub-heading">Proč tento outfit?</h3>
+              <p id="outfit-reasoning" class="reasoning-text"></p>
+            </div>
+
+            <div id="outfit-tips-wrap" class="tips-box hidden">
+              <h3 class="sub-heading">Praktické tipy</h3>
+              <ul id="outfit-tips-list" class="tips-list"></ul>
+            </div>
+
+            <!-- Inline formulář pro uložení outfitu s vlastním názvem a poznámkou -->
+            <form id="save-outfit-form" class="save-outfit-form hidden">
+              <div class="form-group">
+                <label for="save-outfit-title-input" class="form-label">Název uloženého outfitu</label>
+                <input type="text" id="save-outfit-title-input" class="text-input" maxlength="120" required>
+              </div>
+              <div class="form-group">
+                <label for="save-outfit-notes-input" class="form-label">Krátká poznámka (volitelné)</label>
+                <input type="text" id="save-outfit-notes-input" class="text-input" maxlength="200" placeholder="Např. Na páteční rande nebo do kanceláře…">
+              </div>
+              <div class="save-form-actions">
+                <button type="submit" class="btn btn-accent btn-sm" id="btn-confirm-save-outfit">Potvrdit uložení</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-save-outfit">Zrušit</button>
+              </div>
+            </form>
+
+            <div class="studio-cta-row">
+              <button type="button" class="btn btn-accent btn-block" id="btn-save-outfit">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/>
+                </svg>
+                <span id="btn-save-outfit-text">Uložit outfit</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Přepínač dalších variant -->
+        <div id="outfit-variants-wrap" class="variants-section hidden">
+          <div class="section-mini-head">
+            <h3 class="sub-heading">Další návrhy kombinací</h3>
+            <span class="muted-note">Kliknutím porovnáte jinou variantu</span>
+          </div>
+          <div id="outfit-variants-list" class="variants-grid" role="tablist" aria-label="Varianty outfitu"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================================================================
+         ZÁLOŽKA 2: MŮJ ŠATNÍK
+         ================================================================ -->
+    <section id="view-wardrobe" class="view-section hidden" aria-labelledby="heading-wardrobe">
+      <div class="page-intro page-intro-compact">
+        <div class="page-intro-head">
+          <p class="eyebrow">Kompletní přehled oblečení</p>
+          <h1 id="heading-wardrobe" class="page-title">Můj šatník</h1>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-wardrobe-go-upload">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>Přidat oblečení</span>
+        </button>
+      </div>
+
+      <!-- Kompaktní přehledové statistiky šatníku -->
+      <div class="stats-strip card" aria-label="Statistiky šatníku">
+        <div class="stat-cell">
+          <span class="stat-label">Celkem kusů</span>
+          <strong id="stat-total" class="stat-value">0</strong>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">K dispozici</span>
+          <strong id="stat-available" class="stat-value stat-positive">0</strong>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">V prádle</span>
+          <strong id="stat-laundry" class="stat-value stat-muted">0</strong>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">Oblíbené</span>
+          <strong id="stat-favorites" class="stat-value stat-accent">0</strong>
+        </div>
+      </div>
+
+      <!-- Panel filtrů (sbalitelné pokročilé filtry na mobilu) -->
+      <section class="card filter-panel" id="wardrobe-filter-panel" aria-label="Filtry šatníku">
+        <div class="filter-search-bar">
+          <div class="search-field">
+            <label for="wardrobe-search" class="sr-only">Hledat v šatníku</label>
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="wardrobe-search"
+              class="text-input search-input"
+              placeholder="Hledat podle názvu, typu nebo barvy…"
+            >
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm mobile-filters-toggle"
+            id="btn-toggle-mobile-filters"
+            aria-expanded="false"
+            aria-controls="wardrobe-advanced-filters"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"/>
+              <line x1="7" y1="12" x2="17" y2="12"/>
+              <line x1="10" y1="18" x2="14" y2="18"/>
+            </svg>
+            <span>Filtry</span>
+            <span id="mobile-active-filters-badge" class="filter-count-pill hidden">0</span>
+          </button>
+        </div>
+
+        <div class="filter-categories-row">
+          <div class="scroll-fade-wrap">
+            <div id="wardrobe-category-pills" class="pill-group category-scroll" role="group" aria-label="Filtr kategorií">
+              <button type="button" class="pill-btn is-active" data-category="">Vše</button>
+              <button type="button" class="pill-btn" data-category="top">Vrchní díl</button>
+              <button type="button" class="pill-btn" data-category="bottom">Spodní díl</button>
+              <button type="button" class="pill-btn" data-category="outerwear">Svrchní vrstva</button>
+              <button type="button" class="pill-btn" data-category="dress">Šaty a overaly</button>
+              <button type="button" class="pill-btn" data-category="shoes">Obuv</button>
+              <button type="button" class="pill-btn" data-category="accessory">Doplňky</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pokročilé filtry (na desktopu vždy viditelné, na mobilu rozbalovací) -->
+        <div id="wardrobe-advanced-filters" class="advanced-filters-panel">
+          <div class="filter-selects">
+            <div class="select-wrap">
+              <label for="filter-season" class="sr-only">Sezóna</label>
+              <select id="filter-season" class="select-input">
+                <option value="">Všechny sezóny</option>
+                <option value="summer">Léto</option>
+                <option value="spring_autumn">Jaro / Podzim</option>
+                <option value="winter">Zima</option>
+                <option value="all_season">Celoroční</option>
+              </select>
+            </div>
+
+            <div class="select-wrap">
+              <label for="filter-style" class="sr-only">Styl</label>
+              <select id="filter-style" class="select-input">
+                <option value="">Všechny styly</option>
+                <option value="casual">Každodenní</option>
+                <option value="streetwear">Městský styl</option>
+                <option value="smart_casual">Elegantní ležérní</option>
+                <option value="sport">Sportovní / Domácí</option>
+                <option value="evening">Večerní</option>
+              </select>
+            </div>
+
+            <div class="select-wrap">
+              <label for="filter-color-family" class="sr-only">Barevná skupina</label>
+              <select id="filter-color-family" class="select-input">
+                <option value="">Všechny barvy</option>
+                <option value="neutral">Neutrální</option>
+                <option value="blue">Modrá a džínovina</option>
+                <option value="green">Zelená a olivová</option>
+                <option value="red">Červená a vínová</option>
+                <option value="warm">Teplé tóny</option>
+                <option value="purple">Fialová</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-bottom-row">
+            <div class="filter-toggles">
+              <label class="toggle-control" for="filter-hide-laundry">
+                <input type="checkbox" id="filter-hide-laundry">
+                <span class="toggle-box" aria-hidden="true"></span>
+                <span>Skrýt kusy v prádle</span>
+              </label>
+
+              <label class="toggle-control" for="filter-favorite-only">
+                <input type="checkbox" id="filter-favorite-only">
+                <span class="toggle-box" aria-hidden="true"></span>
+                <span>Jen oblíbené</span>
+              </label>
+            </div>
+
+            <div class="filter-meta-actions">
+              <span id="wardrobe-showing-count" class="muted-note">Zobrazeno 0 kusů</span>
+              <button type="button" class="btn-link" id="btn-reset-filters">Zrušit filtry</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mřížka šatníku -->
+      <div id="wardrobe-loading" class="card loading-panel hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="loading-title">Načítám váš šatník…</p>
+      </div>
+
+      <div id="wardrobe-grid" class="wardrobe-grid" aria-live="polite">
+        <!-- Karty oblečení -->
+      </div>
+
+      <div id="wardrobe-empty" class="card empty-state hidden">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="22" cy="22" r="12"/>
+            <line x1="31" y1="31" x2="41" y2="41"/>
+          </svg>
+        </div>
+        <h2 id="wardrobe-empty-title" class="empty-title">Žádné kousky k zobrazení</h2>
+        <p id="wardrobe-empty-text" class="empty-text">Zkuste upravit filtry nebo přidejte nové oblečení do svého šatníku.</p>
+        <div class="empty-actions" id="wardrobe-empty-actions">
+          <button type="button" class="btn btn-secondary" id="btn-wardrobe-empty-reset">Zrušit filtry</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ZÁLOŽKA 3: NAHRÁT OBLEČENÍ
+         ================================================================ -->
+    <section id="view-upload" class="view-section hidden" aria-labelledby="heading-upload">
+      <div class="page-intro page-intro-compact">
+        <div class="page-intro-head">
+          <p class="eyebrow">Automatické třídění pomocí AI</p>
+          <h1 id="heading-upload" class="page-title">Nahrát oblečení</h1>
+        </div>
+        <p class="page-lead">Nahrajte fotky jednotlivých kusů. Aplikace sama odstraní pozadí, rozpozná barvu, kategorii i hřejivost — a vše si můžete upravit.</p>
+      </div>
+
+      <div class="upload-page-stack">
+        <!-- Průběh AI analýzy -->
+        <div id="upload-progress" class="card progress-banner hidden" role="status" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <div>
+            <p id="upload-progress-title" class="progress-title">Analyzuji oblečení pomocí AI…</p>
+            <p id="upload-progress-sub" class="progress-sub">Ořezávám fotky, určuji dominantní barvu a přiřazuji kategorii. Chvilku strpení.</p>
+          </div>
+        </div>
+
+        <!-- Výsledky a chyby nahrávání (na mobilu vyjedou hned pod hlavní upload kartu!) -->
+        <section id="upload-results" class="upload-results hidden" aria-live="polite">
+          <div id="upload-summary-banner" class="inline-alert inline-alert-success hidden"></div>
+
+          <div id="upload-errors-box" class="inline-alert inline-alert-error alert-dismissible hidden" role="alert">
+            <div id="upload-errors-content"></div>
+            <button type="button" class="alert-close-btn" id="btn-close-upload-errors" aria-label="Zavřít výpis chyb">×</button>
+          </div>
+
+          <div id="upload-items-section" class="hidden">
+            <div class="section-mini-head">
+              <div>
+                <h2 class="card-title">Nově přidané kusy</h2>
+                <p class="muted-note">Kliknutím na libovolný kus zkontrolujete nebo upravíte štítky od AI.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-upload-go-wardrobe">Otevřít celý šatník</button>
+            </div>
+            <div id="upload-results-grid" class="wardrobe-grid"></div>
+          </div>
+        </section>
+
+        <div class="upload-layout">
+          <!-- Karta 1: Fotky + tipy jak fotit -->
+          <section class="card upload-card upload-primary-card">
+            <div class="upload-card-head">
+              <h2 class="card-title">Nahrát jednotlivé fotky</h2>
+              <p class="card-desc">Podporujeme formáty JPG, PNG i WebP. Nahrajte jednu fotku nebo celou sérii najednou.</p>
+            </div>
+
+            <div
+              id="photo-dropzone"
+              class="dropzone"
+              role="button"
+              tabindex="0"
+              aria-label="Vyberte nebo přetáhněte fotky oblečení"
+            >
+              <input type="file" id="photo-file-input" class="sr-only" accept="image/*" multiple>
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="7" width="30" height="26" rx="4"/>
+                  <circle cx="14.5" cy="15.5" r="2.5"/>
+                  <path d="m35 26-7.5-7.5a2 2 0 0 0-2.8 0L13 30"/>
+                </svg>
+              </div>
+              <p class="dropzone-title dropzone-title-pointer">Přetáhněte fotky sem</p>
+              <p class="dropzone-title dropzone-title-touch">Vyberte fotky nebo vyfoťte oblečení</p>
+              <p class="dropzone-sub dropzone-sub-pointer">nebo klikněte a vyberte je z počítače</p>
+              <p class="dropzone-sub dropzone-sub-touch">Klepnutím otevřete galerii nebo fotoaparát v telefonu</p>
+              <span class="btn btn-primary btn-sm dropzone-cta">Vybrat fotky</span>
+            </div>
+
+            <div class="photo-tips-box">
+              <p class="photo-tips-title">Jak fotit pro nejlepší výřez:</p>
+              <ul class="photo-tips-list">
+                <li>Rozložte kus rovně na jednobarevný podklad (postel, podlaha, ramínko).</li>
+                <li>Foťte při denním světle bez ostrých stínů.</li>
+                <li>Na každé fotce mějte vždy jen jeden kus oblečení.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Karta 2: ZIP + Vzorový šatník -->
+          <div class="upload-side-stack">
+            <section class="card upload-card">
+              <div class="upload-card-head">
+                <h2 class="card-title">Hromadný import ze .zip archivu</h2>
+                <p class="card-desc">Máte fotky sbalené v jednom archivu? Nahrajte celý .zip soubor najednou.</p>
+              </div>
+
+              <div
+                id="zip-dropzone"
+                class="dropzone dropzone-compact"
+                role="button"
+                tabindex="0"
+                aria-label="Vyberte nebo přetáhněte .zip archiv s fotkami"
+              >
+                <input type="file" id="zip-file-input" class="sr-only" accept=".zip,application/zip">
+                <div class="dropzone-inline">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 8v13H3V8"/>
+                    <path d="M1 3h22v5H1z"/>
+                    <path d="M10 12h4"/>
+                  </svg>
+                  <div>
+                    <p class="dropzone-title-sm">Vybrat nebo přetáhnout .zip archiv</p>
+                    <p class="dropzone-sub-sm">Automaticky rozbalíme a zpracujeme všechny fotky uvnitř</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card upload-card demo-card" id="demo-import-card">
+              <div class="upload-card-head">
+                <div class="demo-card-top">
+                  <p class="eyebrow">Ukázková sada</p>
+                  <span id="demo-current-count" class="tag-pill">V šatníku: 0 kusů</span>
+                </div>
+                <h2 class="card-title">Vzorový šatník (20 fotek)</h2>
+                <p id="demo-card-desc" class="card-desc">Chcete aplikaci vyzkoušet bez hledání vlastních fotek? Načtěte připravenou sadu 20 skutečných kusů oblečení.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-block" id="btn-import-demo">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Načíst vzorový šatník (20 fotek)</span>
+              </button>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ZÁLOŽKA 4: ULOŽENÉ OUTFITY
+         ================================================================ -->
+    <section id="view-lookbook" class="view-section hidden" aria-labelledby="heading-lookbook">
+      <div class="page-intro page-intro-compact">
+        <div class="page-intro-head">
+          <p class="eyebrow">Vaše oblíbené kombinace</p>
+          <h1 id="heading-lookbook" class="page-title">Uložené outfity</h1>
+        </div>
+        <p class="page-lead">Osvědčené kombinace, ke kterým se můžete kdykoliv vrátit nebo je znovu otevřít v návrhu outfitu.</p>
+      </div>
+
+      <div id="lookbook-loading" class="card loading-panel hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="loading-title">Načítám uložené outfity…</p>
+      </div>
+
+      <div id="lookbook-grid" class="lookbook-grid" aria-live="polite">
+        <!-- Karty uložených outfitů -->
+      </div>
+
+      <div id="lookbook-empty" class="card empty-state hidden">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m36 42-12-7-12 7V10a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v32Z"/>
+          </svg>
+        </div>
+        <h2 class="empty-title">Zatím nemáte uložený žádný outfit</h2>
+        <p class="empty-text">Když se vám některá z navržených kombinací zalíbí, uložte si ji jedním kliknutím a budete ji mít vždy po ruce.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn btn-primary" id="btn-lookbook-go-outfit">Navrhnout dnešní outfit</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Skutečná pevná mobilní spodní navigace (PŘÍMÝ potomek <body> mimo <header>!) -->
+  <nav class="mobile-bottom-nav" aria-label="Hlavní navigace">
+    <button type="button" class="mobile-nav-tab is-active" data-view="outfit" aria-current="page">
+      <span class="mobile-nav-icon-wrap">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Outfit</span>
+    </button>
+
+    <button type="button" class="mobile-nav-tab" data-view="wardrobe">
+      <span class="mobile-nav-icon-wrap">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5a2 2 0 1 1 1.7 3.05c-.6.35-1.7.85-1.7 1.95"/>
+          <path d="M12 10 3 16.2A1.5 1.5 0 0 0 3.85 19h16.3a1.5 1.5 0 0 0 .85-2.8L12 10Z"/>
+        </svg>
+        <span class="mobile-nav-badge" id="mobile-nav-wardrobe-count">0</span>
+      </span>
+      <span class="mobile-nav-label">Šatník</span>
+    </button>
+
+    <button type="button" class="mobile-nav-tab" data-view="upload">
+      <span class="mobile-nav-icon-wrap">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Nahrát</span>
+    </button>
+
+    <button type="button" class="mobile-nav-tab" data-view="lookbook">
+      <span class="mobile-nav-icon-wrap">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/>
+        </svg>
+        <span class="mobile-nav-badge" id="mobile-nav-lookbook-count">0</span>
+      </span>
+      <span class="mobile-nav-label">Uložené</span>
+    </button>
+  </nav>
+
+  <!-- ================================================================
+       MODAL: DETAIL A RUČNÍ ÚPRAVA KUSU OBLEČENÍ
+       ================================================================ -->
+  <div id="garment-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-garment-title">
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Detail a úprava kusu</p>
+          <h2 id="modal-garment-title" class="modal-title">Upravit oblečení</h2>
+        </div>
+        <button type="button" class="icon-btn modal-close-btn" id="btn-close-modal" aria-label="Zavřít okno">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Levý sloupec: pevně vysoký náhled + transparentní AI sekce -->
+        <div class="modal-preview-col">
+          <div class="modal-image-tabs" role="tablist" aria-label="Typ náhledu fotky">
+            <button type="button" class="preview-tab is-active" id="btn-preview-cutout" role="tab" aria-selected="true">Čistý výřez</button>
+            <button type="button" class="preview-tab" id="btn-preview-original" role="tab" aria-selected="false">Původní fotka</button>
+          </div>
+
+          <div class="modal-image-frame">
+            <img id="modal-garment-img" src="" alt="Náhled kusu oblečení">
+          </div>
+
+          <!-- Transparentní AI panel (srozumitelná čeština bez technického žargonu) -->
+          <div class="ai-transparency-card" id="modal-ai-card">
+            <div class="ai-card-head">
+              <span class="ai-spark-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/>
+                </svg>
+              </span>
+              <h3 class="ai-card-title">Jak kus roztřídila AI</h3>
+              <span id="modal-ai-model-info" class="ai-info-hint" title="Rozpoznání obrazu pomocí umělé inteligence" aria-label="Informace o AI rozpoznávání">?</span>
+            </div>
+
+            <div class="ai-confidence-row">
+              <span class="ai-conf-label">Jistota rozpoznání:</span>
+              <strong id="modal-ai-confidence" class="ai-conf-value">-- %</strong>
+            </div>
+            <div class="progress-track">
+              <div id="modal-ai-confidence-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <p id="modal-ai-verdict" class="ai-verdict-note"></p>
+
+            <div id="modal-ai-predictions" class="ai-predictions-list">
+              <!-- Top 3 predikce -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Pravý sloupec: editační formulář -->
+        <form id="garment-edit-form" class="modal-form-col">
+          <input type="hidden" id="edit-garment-id">
+
+          <div class="form-group">
+            <label for="edit-name" class="form-label">Název kusu</label>
+            <input type="text" id="edit-name" class="text-input" maxlength="120" required>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="edit-category" class="form-label">Kategorie</label>
+              <select id="edit-category" class="select-input" required>
+                <option value="top">Vrchní díl</option>
+                <option value="bottom">Spodní díl</option>
+                <option value="outerwear">Svrchní vrstva</option>
+                <option value="dress">Šaty a overaly</option>
+                <option value="shoes">Obuv</option>
+                <option value="accessory">Doplňky</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-subcategory" class="form-label">Přesný typ</label>
+              <input type="text" id="edit-subcategory" class="text-input" list="subcategory-suggestions" maxlength="80" required>
+              <datalist id="subcategory-suggestions">
+                <option value="Tričko"></option>
+                <option value="Polo tričko"></option>
+                <option value="Tílko"></option>
+                <option value="Krátký top"></option>
+                <option value="Tričko s dlouhým rukávem"></option>
+                <option value="Svetr"></option>
+                <option value="Mikina"></option>
+                <option value="Košile"></option>
+                <option value="Džíny"></option>
+                <option value="Tepláky"></option>
+                <option value="Plátěné kalhoty"></option>
+                <option value="Kalhoty"></option>
+                <option value="Legíny"></option>
+                <option value="Kraťasy"></option>
+                <option value="Sukně"></option>
+                <option value="Zimní bunda"></option>
+                <option value="Kožená bunda"></option>
+                <option value="Bomber bunda"></option>
+                <option value="Přechodová bunda"></option>
+                <option value="Kabát"></option>
+                <option value="Sako"></option>
+                <option value="Šaty"></option>
+                <option value="Overal"></option>
+                <option value="Tenisky"></option>
+                <option value="Kotníkové boty"></option>
+                <option value="Kozačky"></option>
+                <option value="Sandály"></option>
+                <option value="Čepice"></option>
+                <option value="Šála"></option>
+                <option value="Taška"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="edit-season" class="form-label">Sezóna</label>
+              <select id="edit-season" class="select-input">
+                <option value="summer">Léto</option>
+                <option value="spring_autumn">Jaro / Podzim</option>
+                <option value="winter">Zima</option>
+                <option value="all_season">Celoroční</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-style" class="form-label">Styl</label>
+              <select id="edit-style" class="select-input">
+                <option value="casual">Každodenní</option>
+                <option value="streetwear">Městský styl</option>
+                <option value="smart_casual">Elegantní ležérní</option>
+                <option value="sport">Sportovní / Domácí</option>
+                <option value="evening">Večerní</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Hřejivost 1–5 -->
+          <div class="form-group">
+            <div class="label-inline">
+              <label for="edit-warmth" class="form-label">Hřejivost</label>
+              <span id="edit-warmth-desc" class="warmth-badge">3/5 · Střední</span>
+            </div>
+            <input type="range" id="edit-warmth" class="range-input" min="1" max="5" step="1" value="3">
+            <div class="range-scale" aria-hidden="true">
+              <span>1 Velmi lehké</span>
+              <span>3 Střední</span>
+              <span>5 Velmi teplé</span>
+            </div>
+          </div>
+
+          <!-- Barva -->
+          <div class="form-row-color">
+            <div class="form-group">
+              <label for="edit-color-hex" class="form-label">Odstín</label>
+              <input type="color" id="edit-color-hex" class="color-picker-input" value="#888888">
+            </div>
+
+            <div class="form-group">
+              <label for="edit-color-name" class="form-label">Název barvy</label>
+              <input type="text" id="edit-color-name" class="text-input" maxlength="60" placeholder="např. Olivová, Tmavě modrá">
+            </div>
+
+            <div class="form-group">
+              <label for="edit-color-family" class="form-label">Skupina barev</label>
+              <select id="edit-color-family" class="select-input">
+                <option value="neutral">Neutrální</option>
+                <option value="blue">Modrá a džínovina</option>
+                <option value="green">Zelená a olivová</option>
+                <option value="red">Červená a vínová</option>
+                <option value="warm">Teplé tóny</option>
+                <option value="purple">Fialová</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Vlastnosti do počasí -->
+          <fieldset class="form-fieldset">
+            <legend class="form-label">Vhodnost do počasí</legend>
+            <div class="checkbox-grid">
+              <label class="toggle-control" for="edit-tag-rain">
+                <input type="checkbox" id="edit-tag-rain" value="rain_ok">
+                <span class="toggle-box" aria-hidden="true"></span>
+                <span>Zvládne déšť</span>
+              </label>
+              <label class="toggle-control" for="edit-tag-wind">
+                <input type="checkbox" id="edit-tag-wind" value="wind_ok">
+                <span class="toggle-box" aria-hidden="true"></span>
+                <span>Chrání proti větru</span>
+              </label>
+              <label class="toggle-control" for="edit-tag-breathable">
+                <input type="checkbox" id="edit-tag-breathable" value="breathable">
+                <span class="toggle-box" aria-hidden="true"></span>
+                <span>Prodyšné do tepla</span>
+              </label>
+              <label class="toggle-control" for="edit-tag-layerable">
+                <input type="checkbox" id="edit-tag-layerable" value="layerable">
+                <span class="toggle-box" aria-hidden="true"></span>
+                <span>Vhodné k vrstvení</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Stav kusu -->
+          <div class="modal-status-toggles">
+            <label class="toggle-control" for="edit-in-laundry">
+              <input type="checkbox" id="edit-in-laundry">
+              <span class="toggle-box" aria-hidden="true"></span>
+              <span>V prádle (nenabízet do outfitů)</span>
+            </label>
+            <label class="toggle-control" for="edit-is-favorite">
+              <input type="checkbox" id="edit-is-favorite">
+              <span class="toggle-box" aria-hidden="true"></span>
+              <span>Oblíbený kus</span>
+            </label>
+          </div>
+
+          <!-- Poznámka -->
+          <div class="form-group">
+            <label for="edit-notes" class="form-label">Osobní poznámka</label>
+            <textarea id="edit-notes" class="textarea-input" rows="2" placeholder="Např. pohodlné na celodenní nošení, prát na 30 °C…"></textarea>
+          </div>
+
+          <!-- Potvrzení smazání (inline) -->
+          <div id="modal-delete-confirm" class="delete-confirm-bar hidden" role="alert">
+            <span>Opravdu chcete tento kus trvale smazat ze šatníku?</span>
+            <div class="delete-confirm-btns">
+              <button type="button" class="btn btn-danger btn-sm" id="btn-confirm-delete-garment">Ano, smazat</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-delete-garment">Zrušit</button>
+            </div>
+          </div>
+
+          <!-- Sekundární akce uvnitř formuláře -->
+          <div class="modal-secondary-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reanalyze-garment">Znovu analyzovat pomocí AI</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-delete-garment">Smazat ze šatníku</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Pevná spodní lišta modalu — vždy viditelná bez scrollování -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Zrušit</button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-accent" id="btn-modal-build-outfit">Sestavit outfit</button>
+          <button type="submit" form="garment-edit-form" class="btn btn-primary" id="btn-save-garment">Uložit změny</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifikace -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

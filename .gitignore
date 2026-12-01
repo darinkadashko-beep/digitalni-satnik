@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtuální prostředí
+.venv/
+venv/
+env/
+
+# Lokální databáze a uživatelské fotky (vygenerují se automaticky při spuštění)
+data/
+
+# Prostředí a systémové soubory
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
